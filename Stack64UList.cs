@@ -6,7 +6,7 @@ class Stack64UList
     private List<ulong> stack = new List<ulong>();
     private List<ulong> minimum = new List<ulong>();
 
-    public ulong push(ulong value)
+    public void push(ulong value)
     {
         stack.Add(value);
 
@@ -15,34 +15,28 @@ class Stack64UList
         else if (value < minimum[minimum.Count - 1]) minimum.Add(value);
 
         else minimum.Add(minimum[minimum.Count - 1]);
-
-        return 1;
     }
 
-    public int pop()
+    public ulong pop()
     {
-        if (stack.Count == 0) throw new Exception("The array is empty");
+        if (isEmpty()) throw new Exception("The array is empty");
 
-        else
-        {
-            stack.RemoveAt(stack.Count - 1);
-            minimum.RemoveAt(minimum.Count - 1);
-            return 1;
-        }
+        ulong value = stack[stack.Count - 1];
+        stack.RemoveAt(stack.Count - 1);
+        minimum.RemoveAt(minimum.Count - 1);
+        return value;
     }
 
-    public int? peek()
+    public ulong peek()
     {
-        if (stack.Count - 1 == -1) throw new Exception("The array is empty");
-
-        else return (int)stack[stack.Count - 1];
+        if (isEmpty()) throw new Exception("The array is empty");
+        return stack[stack.Count - 1];
     }
 
-    public int isEmpty()
+    public bool isEmpty()
     {
-        if (stack.Count == 0) return 1;
-        else return 0;
-
+        if (stack.Count == 0) return true;
+        return false;
     }
 
     public int stackLength()
@@ -50,9 +44,10 @@ class Stack64UList
         return stack.Count;
     }
 
-    public int? minValue()
+    public ulong minValue()
     {
-        if (stack.Count != 0) return (int)minimum[minimum.Count - 1];
-        else throw new Exception("The array is empty");
+        if (isEmpty()) throw new Exception("The array is empty");
+        else return minimum[minimum.Count - 1];
+
     }
 }
