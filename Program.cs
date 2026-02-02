@@ -24,42 +24,42 @@ class Program
                     Console.WriteLine("Enter value to push:");
                     data = Convert.ToUInt64(Console.ReadLine());
 
-                    stack.push(data);
+                    stack.Push(data);
                     Console.WriteLine("Value pushed");
 
                     break;
 
                 case 2:
-                    stack.pop();
+                    stack.Pop();
                     Console.WriteLine("Pop sucess");
 
                     break;
 
                 case 3:
-                    Console.WriteLine("Top value is: " + stack.peek());
+                    Console.WriteLine("Top value is: " + stack.Peek());
 
                     break;
 
                 case 4:
-                    if (stack.isEmpty()) Console.WriteLine("Stack is empty");
+                    if (stack.IsEmpty()) Console.WriteLine("Stack is empty");
 
                     else Console.WriteLine("Stack is not empty");
 
                     break;
 
                 case 5:
-                    Console.WriteLine("Stack length is: " + stack.stackLength());
+                    Console.WriteLine("Stack length is: " + stack.StackLength());
 
                     break;
 
                 case 6:
-                    Console.WriteLine("Minimum value is: " + stack.minValue());
+                    Console.WriteLine("Minimum value is: " + stack.MinValue());
 
                     break;
 
                 //Task1
                 case 7:
-                    Console.WriteLine("Stack capacity is: " + stack.stackCapacity());
+                    Console.WriteLine("Stack capacity is: " + stack.StackCapacity());
                     break;
             }
         }

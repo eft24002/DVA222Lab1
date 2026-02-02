@@ -6,9 +6,9 @@ class Stack64U
     private ulong[] minimum = new ulong[5];
     private long top = -1;
 
-    public void push(ulong value)
+    public void Push(ulong value)
     {
-        if (top + 1 == stack.Length) resize(stack.Length * 2);
+        if (top + 1 == stack.Length) Resize(stack.Length * 2);
 
         top++;
 
@@ -21,11 +21,11 @@ class Stack64U
         else minimum[top] = minimum[top - 1];
     }
 
-    public int pop()
+    public int Pop()
     {
-        if (top == stack.Length / 2) resize(stack.Length / 2);
+        if (top == stack.Length / 2) Resize(stack.Length / 2);
 
-        if (isEmpty()) throw new Exception("The array is empty");
+        if (IsEmpty()) throw new Exception("The array is empty");
 
         else
         {
@@ -34,37 +34,37 @@ class Stack64U
         }
     }
 
-    public int peek()
+    public int Peek()
     {
-        if (isEmpty()) throw new Exception("The array is empty");
+        if (IsEmpty()) throw new Exception("The array is empty");
 
         else return (int)stack[top];
     }
 
-    public bool isEmpty()
+    public bool IsEmpty()
     {
         if (top == -1) return true;
         else return false;
 
     }
 
-    public int stackLength()
+    public int StackLength()
     {
         return (int)top + 1;
     }
 
-    public int minValue()
+    public int MinValue()
     {
-        if (isEmpty()) throw new Exception("The array is empty");
+        if (IsEmpty()) throw new Exception("The array is empty");
         return (int)minimum[top];
     }
 
-    public int stackCapacity()
+    public int StackCapacity()
     {
         return stack.Length;
     }
 
-    private void resize(int newSize)
+    private void Resize(int newSize)
     {
         ulong[] newStack;
         ulong[] newMinimum;
